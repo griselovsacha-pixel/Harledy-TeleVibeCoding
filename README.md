@@ -45,6 +45,11 @@ npx skills add https://github.com/griselovsacha-pixel/Harledy-TeleVibeCoding --s
 
 | Направление | Руководство |
 | --- | --- |
+| Mini Apps, замена значка при запуске, анимации, темы и жесты | [Mini Apps](skills/harledy-telegram-bot-vibecoding/references/miniapps.md) |
+| Проверка initData, вебхуки, защита баланса и прав | [Безопасность](skills/harledy-telegram-bot-vibecoding/references/security.md) |
+| Админ-панели, очередь заявок, роли, аудит | [Админ-панели](skills/harledy-telegram-bot-vibecoding/references/admin.md) |
+| Telegram Business, входящие сообщения и права владельца | [Telegram Business](skills/harledy-telegram-bot-vibecoding/references/business.md) |
+| Фото, GIF, TGS, WebM, стикеры и эмодзи | [Медиа](skills/harledy-telegram-bot-vibecoding/references/media.md) |
 | Цветные кнопки, Premium Emoji, стикеры, алерты | [Buttons](skills/harledy-telegram-bot-vibecoding/references/buttons.md) |
 | Rich Messages, интерактивные HTML-виджеты, Mini Apps | [Widgets](skills/harledy-telegram-bot-vibecoding/references/widgets.md) |
 | Композиция, цвет, навигация, мотивация и удержание | [Design](skills/harledy-telegram-bot-vibecoding/references/design.md) |
@@ -67,7 +72,7 @@ skills/
   harledy-telegram-bot-vibecoding/
     SKILL.md         # Основная инструкция и карта задач
     agents/          # Настройки отображения и вызова
-    references/      # 12 тематических руководств
+    references/      # 17 тематических руководств
     assets/starter/  # Python, SQL, HTML, зависимости и тесты
     scripts/         # Проверка API, версий и HTML
 ```
@@ -89,6 +94,7 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r assets/starter/requirements.txt
 python -m unittest discover -s assets/starter -q
+python -m unittest discover -s assets/examples -v
 python scripts/check_versions.py
 python scripts/inspect_api.py InlineKeyboardButton
 ```

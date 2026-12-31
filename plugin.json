@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "harledy-televibecoding",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Practical Telegram bot development workflows for Python and aiogram.",
   "author": {
     "name": "Harledy",
@@ -26,7 +26,7 @@
       "interface": {
         "displayName": "Harledy TeleVibeCoding",
         "shortDescription": "Build Telegram bots",
-        "longDescription": "Build, improve and test Telegram bots with guided workflows for Python and aiogram. Includes version checks, native buttons, custom emoji, rich messages, widgets, Mini Apps, referral logic, gifts, Stars, Telegram dice results and deployment. The plugin supplies instructions, examples and offline tests. It does not connect to Telegram accounts, operate a hosted bot, collect credentials or perform live transactions. Live integration requires the developer's separately configured environment and permissions. Reference chapters are mainly in Russian; the agent responds in the user's language.",
+        "longDescription": "Build, improve and test Telegram bots with guided workflows for Python and aiogram. Includes version checks, native buttons, custom emoji, rich messages, widgets, Mini Apps, referral logic, gifts, Stars, Telegram dice results and deployment. The plugin supplies instructions, examples and offline tests. It does not connect to Telegram accounts, operate a hosted bot, collect credentials or perform live transactions. Live integration requires the developer's separately configured environment and permissions. Reference chapters are mainly in Russian; the agent responds in the user's language. Includes a Mini App loading screen demo, moderation queue, business reply example and media checks.",
         "developerName": "Harledy",
         "category": "Developer Tools",
         "capabilities": [
@@ -47,7 +47,7 @@
         "composerIcon": "./skills/harledy-telegram-bot-vibecoding/assets/harledy.png"
       },
       "publication": {
-        "release_notes": "Initial release of the Telegram bot development skill, 12 reference chapters, a starter project and offline tests."
+        "release_notes": "Adds Mini Apps, security, admin panels, Telegram Business and media guides, plus examples and tests."
       }
     }
   }

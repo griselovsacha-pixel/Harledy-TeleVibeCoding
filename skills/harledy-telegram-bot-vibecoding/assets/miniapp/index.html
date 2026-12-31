@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Harledy • Мастерская</title>
+<script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--tg-theme-bg-color,#f4f7ff);color:var(--tg-theme-text-color,#162448);font:17px/1.45 system-ui}
+main{max-width:480px;margin:auto;padding:calc(32px + var(--tg-content-safe-area-inset-top,0px) + var(--tg-safe-area-inset-top,env(safe-area-inset-top,0px))) 22px calc(24px + var(--tg-safe-area-inset-bottom,env(safe-area-inset-bottom,0px)) + var(--tg-content-safe-area-inset-bottom,0px))}
+header{display:flex;gap:10px;align-items:center;font-weight:650}h1{font-size:32px;line-height:1.1;margin-top:42px}
+button{display:block;width:100%;padding:15px;background:var(--tg-theme-button-color,#285ed2);color:var(--tg-theme-button-text-color,white);font:inherit;font-weight:600;border:0;border-radius:16px;cursor:pointer}
+button:active{transform:scale(.98)}
+#wait{text-align:center;padding:18vh 0}
+.ring{margin:auto;width:100px;height:100px;position:relative;display:grid;place-items:center}
+.ring:after{content:"";position:absolute;inset:0;border:3px solid transparent;border-top-color:var(--tg-theme-button-color,#285ed2);border-right-color:var(--tg-theme-button-color,#285ed2);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}}
+section:not([hidden]){animation:enter .2s ease-out}
+@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transform:none!important}}
+</style></head><body>
+<main>
+<header><img width="32" height="32" src="mark.svg" alt="">Harledy</header>
+<section id="wait" role="status"><div class="ring"><img src="mark.svg" alt="" width="54" height="54"></div><p>Загружаем урок…</p></section>
+<section id="fail" hidden><p role="alert">Не удалось загрузить урок. Проверьте соединение.</p><button id="retry">Повторить</button></section>
+<section id="home" hidden><h1 id="title"></h1><p id="summary"></p><button id="open">Открыть пример</button></section>
+<section id="detail" hidden><h1>Первое действие</h1><p id="example"></p><button id="back">Назад</button></section>
+</main>
+<script>
+const tg=window.Telegram?.WebApp, el=id=>document.getElementById(id);
+const supports=v=>tg?.isVersionAtLeast?.(v);
+const back=supports('6.1')?tg.BackButton:null;
+function show(id){
+  for(const s of document.querySelectorAll('section')) s.hidden=s.id!==id;
+  if(back) id==='detail'?back.show():back.hide();
+}
+function home(){show('home')}
+back?.onClick(home);
+el('back').onclick=home;
+el('open').onclick=()=>{
+  show('detail');
+  if(supports('6.1')) tg.HapticFeedback?.selectionChanged();
+};
+async function load(){
+  show('wait');
+  const c=new AbortController(), t=setTimeout(()=>c.abort(),8000);
+  try{
+    const r=await fetch('./lesson.json',{signal:c.signal,cache:'no-store'});
+    if(!r.ok) throw Error();
+    const data=await r.json();
+    for(const key of ['title','summary','example']){
+      if(typeof data[key]!=='string'||!data[key].trim()) throw Error();
+      el(key).textContent=data[key];
+    }
+    home();
+  }catch{show('fail')}finally{clearTimeout(t)}
+}
+el('retry').onclick=load;
+tg?.ready();
+load();
+</script></body></html>

@@ -1,6 +1,6 @@
 ---
 name: harledy-telegram-bot-vibecoding
-description: "Создавай, дорабатывай и проверяй Telegram-ботов на Python и aiogram 3. Применяй для меню, оформления, цветных кнопок, Premium Emoji, HTML-виджетов, Mini Apps, рефералов, платежей Stars, каталога и распознавания подарков и NFT, игр sendDice, опросов, потоковых ответов ИИ, FSM, PostgreSQL, вебхуков и запуска. Помогай выбирать между Bot API, TDLib, Telethon и OpenTele."
+description: "Создавай, дорабатывай и проверяй Telegram-ботов на Python и aiogram 3. Применяй для меню, оформления, цветных кнопок, Premium Emoji, HTML-виджетов, Mini Apps, экранов загрузки и анимаций, Telegram Business, админ-панелей, безопасности, TGS и WebM, рефералов, платежей Stars, каталога и распознавания подарков и NFT, игр sendDice, опросов, потоковых ответов ИИ, FSM, PostgreSQL, вебхуков и запуска. Помогай выбирать между Bot API, TDLib, Telethon и OpenTele."
 ---
 
 # Harledy Telegram Bot vibecoding
@@ -18,6 +18,11 @@ description: "Создавай, дорабатывай и проверяй Teleg
 
 | Задача | Что открыть и применить |
 | --- | --- |
+| Mini Apps, замена значка при запуске, анимации, темы и жесты | [Mini Apps](references/miniapps.md) |
+| Проверка initData, вебхуки, защита баланса и прав | [Безопасность](references/security.md) |
+| Админ-панели, очередь заявок, роли, аудит | [Админ-панели](references/admin.md) |
+| Telegram Business, входящие сообщения и права владельца | [Telegram Business](references/business.md) |
+| Фото, GIF, TGS, WebM, стикеры и эмодзи | [Медиа](references/media.md) |
 | Настройки бота, новые поля, темы, кнопки без действия, генерация с остановкой, опросы | [Новые возможности и проверка версий](references/updates.md) |
 | Пересылка ссылки, inline-поиск, гостевой запрос, приватный канал, уведомления по запросу | [Вход и рассылки](references/growth.md) |
 | Игры Telegram, дартс, футбол, баскетбол, кубик, боулинг, слоты и результаты | [Разбор Dice](references/games.md), [роутер игр](assets/starter/games.py) |
@@ -43,6 +48,10 @@ description: "Создавай, дорабатывай и проверяй Teleg
 ## Запускаемый пример
 
 Скопируй `assets/starter/` в рабочий проект для нового учебного бота. [Код](assets/starter/bot.py) показывает один вопрос, цветные кнопки, персональную ссылку, два уровня баллов, Rich Message и обновляемый прогресс. [Зависимости](assets/starter/requirements.txt) фиксируют проверенную комбинацию. Используй [офлайн-тест](assets/starter/test_bot.py) и команды из главы о выпуске. В [дополнительных обработчиках](assets/starter/features.py) есть /help, /quiz, /demo, /gifts и кнопки отправки приглашения. Переноси вместе с bot.py и [тестами новых функций](assets/starter/test_features.py). Подключены также /games, /catalog, /bears, /newgifts, /previewgift, /nft и /mygifts. Копируй всю папку стартера. Регистрируй games перед общим обработчиком callback. Запусти [тесты игр и подарков](assets/starter/test_play_gifts.py). Баллы демонстрационные, расхода Stars нет. Не запускай этот пример с токеном действующего бота для проверки.
+
+## Дополнительные примеры
+
+Для Mini App разделяй нативный экран BotFather и анимацию сайта. Начни с [демо](assets/miniapp/index.html). Для админки используй [очередь](assets/examples/admin.py), для входа и Business — [проверки](assets/examples/guards.py). Примеры подключай отдельно по задаче. Из корня навыка запусти `python -m unittest discover -s assets/examples -v` после установки зависимостей стартера. Для медиа доступна [проверка формата](scripts/check_media.py).
 
 ## Готовность
 

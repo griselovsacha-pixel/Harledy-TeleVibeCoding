@@ -79,3 +79,5 @@ async def examples(bot, uid, eid):
 Сравни ID до отправки и в ответе через /ids. Для стандартного HTML проверь entities, для фото caption_entities, для Rich Message вложенные RichTextCustomEmoji. Базовый символ внутри tg-emoji обязателен и может быть виден в уведомлении. Если анимация не играет, проверь is_animated, is_video, доступность набора, права, клиент, энергосбережение и настройки воспроизведения. Если исчез сам ID, проверь способ отправки и сериализацию. Не подставляй другой набор или обычный символ молча. Если точного ресурса нет, запроси оригинал.
 
 [MessageEntity](https://core.telegram.org/bots/api#messageentity) · [Sticker](https://core.telegram.org/bots/api#sticker) · [Получение эмодзи](https://core.telegram.org/bots/api#getcustomemojistickers) · [RichTextCustomEmoji](https://core.telegram.org/bots/api#richtextcustomemoji) · [Кнопки](buttons.md)
+
+Для значка на веб-странице смотри [Premium Emoji внутри Mini App](miniapps.md#premium-emoji-внутри-mini-app).

@@ -28,3 +28,71 @@ def launch(https_url):
 - Для персональных данных подключи [серверную проверку](security.md). Протестируй плохую сеть, пустой ответ, 503, повтор, смену темы, возврат и отсутствие Telegram SDK. В браузере можно проверить сайт, встроенный экран проверяется только в Telegram.
 
 [Mini Apps API и события](https://core.telegram.org/bots/webapps)
+
+## Premium Emoji внутри Mini App
+
+### Что именно рисует значок
+
+Mini App открывает веб-страницу. В сообщении чата Telegram обрабатывает tg-emoji и icon_custom_emoji_id. В DOM сайта один тег tg-emoji или числовой ID не загружает картинку. Для сайта подготовь файл и отрисуй его в собственном HTML. Метод Telegram.WebApp.setEmojiStatus открывает подтверждение смены статуса пользователя. Для иконки в меню он не нужен. Условия Premium владельца для [отправки в чат](emoji.md) проверяй отдельно. Настройка нативного экрана до ready описана в начале главы.
+
+### 1. Получи нужный ресурс без раскрытия токена
+
+1. Определи роль, например gifts, проверь [каталоги и палитру](emoji-search.md) или узнай ID через [/ids](emoji.md). Используй свои ресурсы или наборы, которые разрешено размещать на сайте. Доступность файла по ID сама по себе не подтверждает право его распространять.
+2. Храни custom_emoji_id строкой. Для сборки выбери только утверждённые ID. Если есть собственный исходник, его можно подготовить сразу. Для Telegram используй [экспортёр aiogram](../scripts/export_miniapp_emoji.py) на сервере либо в доверенной среде сборки. Нужны зависимости стартера, BOT_TOKEN в секретах процесса и GIFT_EMOJI_ID с выбранным ID. Из корня навыка выполни
+   ```sh
+   python scripts/export_miniapp_emoji.py "$GIFT_EMOJI_ID" assets/miniapp/emoji
+   ```
+3. Скрипт запрашивает getCustomEmojiStickers, сверяет точный ID, скачивает файл через bot.download по file_id и печатает имя и needs_repainting. Он откажется перезаписывать существующий файл. Для обновления используй новый каталог сборки. Лимиты 2 МБ на вход и 4 МБ на распаковку выбраны для примера. Проверка заголовков и внешних ссылок не заменяет проверку доверенного происхождения файла.
+4. В браузер публикуй только одобренные файлы и соответствие «роль → имя файла». URL Telegram для скачивания содержит токен. Не передавай его в HTML, JavaScript, публичные переменные сборки, логи или ответы API. Не создавай открытый прокси произвольных ID. Для вывода подготовленных иконок не нужны персональные данные пользователя или запросы к боту при каждом открытии.
+
+| Что вернул Telegram | Что разместить рядом с сайтом | Как показывать |
+|---|---|---|
+| Статический файл | ID.webp или ID.png по фактическому формату | img со стабильными размерами |
+| is_animated | ID.json из распакованного TGS | Локальный Lottie-плеер с SVG |
+| is_video | ID.webm | video с muted, playsinline и loop |
+
+### 2. Вставь эмодзи между словами или внутрь своей кнопки
+
+Пример рассчитан на [демо Mini App](../assets/miniapp/index.html). Оставь [emoji.js](../assets/miniapp/emoji.js) рядом с index.html, а экспортированные ресурсы в подкаталоге emoji. Для TGS установи в отдельном проекте фронтенда `npm install --save-exact lottie-web@5.13.0` и скопируй node_modules/lottie-web/build/player/lottie_light.min.js в vendor рядом с index.html с соблюдением лицензии. Для WebP и WebM зависимость можно пропустить. Подключи официальный Telegram SDK первым. Следующий фрагмент добавь в body до его закрытия. В двух местах подставь фактические имена, включая расширение. Не оставляй шаблонные имена в публикации.
+
+```html
+<style>
+.premium-icon {
+  display:inline-grid; place-items:center; width:1.25em; height:1.25em;
+  vertical-align:-.25em; pointer-events:none; flex:none;
+}
+.premium-icon > img, .premium-icon > video, .premium-icon > svg {
+  width:100%; height:100%; object-fit:contain; display:block;
+}
+.premium-icon[data-state="error"] { visibility:hidden }
+</style>
+<p>Ваши <span class="premium-icon" id="starsIcon" aria-hidden="true"></span> звёзды</p>
+<button type="button" id="giftsButton">
+  <span class="premium-icon" id="giftIcon" aria-hidden="true"></span> Подарки
+</button>
+<script src="./vendor/lottie_light.min.js"></script>
+<script type="module">
+  import { mountEmoji } from "./emoji.js";
+  const icons = {starsIcon: "STAR_ID.json", giftIcon: "GIFT_ID.webm"};
+  const cleanup = [];
+  for (const [id, file] of Object.entries(icons)) {
+    const slot = document.getElementById(id);
+    try { cleanup.push(mountEmoji(slot, file)); }
+    catch { slot.dataset.state = "error"; }
+  }
+  // Навигацию кнопки подключи к существующему экрану подарков проекта.
+  // В SPA при уходе с экрана вызови cleanup.forEach(stop => stop()).
+</script>
+```
+
+Для одного эмодзи достаточно одного span и одной записи в icons. Для React вызывай mountEmoji через ref в useEffect и возвращай функцию очистки. Для Vue запускай после onMounted и освобождай при onUnmounted. До замены файла в том же контейнере вызови прошлую функцию очистки. Для загрузчика вставь span внутрь .ring на месте img и вызывай ready после готовности оболочки, не ожидая файла. Этот код меняет только интерфейс веб-страницы.
+
+### 3. Проверь цвет, движение и ошибки
+
+- Подбери значки одного набора и масштаба. Используй около 1–1,25 em в тексте, в кнопке начни с 20–24 px. Резервируй место сразу. Смысл действия сохраняй в видимой подписи. Если значок единственный носитель смысла, дай кнопке aria-label.
+- При needs_repainting проверь обе темы. Модуль показывает исходный цвет. Для одноцветной статичной маски с прозрачностью можно применить background-color:currentColor и mask:url(...) center/contain no-repeat с префиксом -webkit-mask для совместимости. Для анимации подготовь одобренные светлый и тёмный варианты и переключай их по themeChanged. Обычный color не перекрашивает пиксели WebP или WebM. Не перекрашивай автоматически многоцветный рисунок.
+- Пример останавливает движение вне экрана, в скрытой вкладке и при prefers-reduced-motion. Для длинного списка загружай тяжёлые ресурсы по мере приближения к экрану. На слабых устройствах проверь нагрузку нескольких SVG. Для статичного режима выбери читаемый кадр именно этой анимации.
+- Проверь загрузку через HTTPS, MIME, доступ к локальному плееру и отсутствие токена в запросах браузера. При пустой картинке проверь data-state, 404, размер контейнера, правильность распаковки TGS и поддержку WebM с прозрачностью на целевом клиенте. data-motion="blocked" означает отказ воспроизведения. Предусмотри запуск по касанию или кадр того же ресурса. Не подставляй обычный Unicode вместо заказанного эмодзи без согласования.
+- Проверь Android и iOS, обе темы, возврат с другого экрана, сниженное движение, медленную сеть и отсутствующий файл. Отдельно сообщи, что проверено в браузере и что в Telegram.
+
+[Mini Apps](https://core.telegram.org/bots/webapps) · [Sticker](https://core.telegram.org/bots/api#sticker) · [Получение ID](https://core.telegram.org/bots/api#getcustomemojistickers) · [Загрузка](https://core.telegram.org/bots/api#getfile) · [Lottie Web](https://github.com/airbnb/lottie-web)

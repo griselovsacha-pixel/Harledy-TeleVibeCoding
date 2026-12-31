@@ -24,7 +24,7 @@ description: "Создавай, дорабатывай и проверяй Teleg
 
 | Задача | Что открыть и применить |
 | --- | --- |
-| Mini Apps, замена значка при запуске, анимации, темы и жесты | [Mini Apps](references/miniapps.md) |
+| Mini Apps, Premium Emoji в тексте и кнопках, загрузка, анимации, темы и жесты | [Mini Apps](references/miniapps.md) |
 | Проверка initData, вебхуки, защита баланса и прав | [Безопасность](references/security.md) |
 | Админ-панели, очередь заявок, роли, аудит | [Админ-панели](references/admin.md) |
 | Telegram Business, входящие сообщения и права владельца | [Telegram Business](references/business.md) |
@@ -59,6 +59,8 @@ description: "Создавай, дорабатывай и проверяй Teleg
 ## Запускаемый пример
 
 Скопируй `assets/starter/` в рабочий проект для нового учебного бота. [Код](assets/starter/bot.py) показывает один вопрос, цветные кнопки, персональную ссылку, два уровня баллов, Rich Message и обновляемый прогресс. [Зависимости](assets/starter/requirements.txt) фиксируют проверенную комбинацию. Используй [офлайн-тест](assets/starter/test_bot.py) и команды из главы о выпуске. В [дополнительных обработчиках](assets/starter/features.py) есть /help, /quiz, /demo, /gifts и кнопки отправки приглашения. Переноси вместе с bot.py и [тестами новых функций](assets/starter/test_features.py). Подключены также /games, /catalog, /bears, /newgifts, /previewgift, /nft и /mygifts. Копируй всю папку стартера. Регистрируй games перед общим обработчиком callback. Запусти [тесты игр и подарков](assets/starter/test_play_gifts.py). Баллы демонстрационные, расхода Stars нет. Не запускай этот пример с токеном действующего бота для проверки.
+
+Для Premium Emoji внутри Mini App пройди [вставку в веб-страницу](references/miniapps.md#premium-emoji-внутри-mini-app). Подготовь файл на сервере, выбери рендерер по формату, проверь темы и движение. Не передавай токен во фронтенд.
 
 ## Дополнительные примеры
 

@@ -45,7 +45,7 @@ npx skills add https://github.com/griselovsacha-pixel/Harledy-TeleVibeCoding --s
 
 | Направление | Руководство |
 | --- | --- |
-| Mini Apps, замена значка при запуске, анимации, темы и жесты | [Mini Apps](skills/harledy-telegram-bot-vibecoding/references/miniapps.md) |
+| Mini Apps, Premium Emoji в тексте и кнопках, загрузка, анимации, темы и жесты | [Mini Apps](skills/harledy-telegram-bot-vibecoding/references/miniapps.md) |
 | Проверка initData, вебхуки, защита баланса и прав | [Безопасность](skills/harledy-telegram-bot-vibecoding/references/security.md) |
 | Админ-панели, очередь заявок, роли, аудит | [Админ-панели](skills/harledy-telegram-bot-vibecoding/references/admin.md) |
 | Telegram Business, входящие сообщения и права владельца | [Telegram Business](skills/harledy-telegram-bot-vibecoding/references/business.md) |

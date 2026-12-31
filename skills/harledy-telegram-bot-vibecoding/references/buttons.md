@@ -1,5 +1,7 @@
 # Кнопки, стикеры и custom emoji
 
+Если ID ещё не выбраны, пройди [поиск по смыслу, цвету и движению](emoji-search.md).
+
 См. также [фото и GIF между абзацами](rich-media.md) и [получение ID эмодзи через /ids](emoji.md).
 
 Сверяй поля в [InlineKeyboardButton](https://core.telegram.org/bots/api#inlinekeyboardbutton), [KeyboardButton](https://core.telegram.org/bots/api#keyboardbutton), [HTML](https://core.telegram.org/bots/api#html-style), [Sticker](https://core.telegram.org/bots/api#sticker) и [answerCallbackQuery](https://core.telegram.org/bots/api#answercallbackquery).

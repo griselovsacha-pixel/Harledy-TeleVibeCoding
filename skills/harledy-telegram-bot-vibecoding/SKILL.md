@@ -1,6 +1,6 @@
 ---
 name: harledy-telegram-bot-vibecoding
-description: "Создавай, дорабатывай и проверяй Telegram-ботов на Python и aiogram 3. Применяй для меню, оформления, цветных кнопок, Premium Emoji, Rich Messages, HTML-виджетов, Mini Apps, экранов загрузки и анимаций, Telegram Business, админ-панелей, безопасности, TGS и WebM, рефералов, платежей Stars, каталога и распознавания подарков и NFT, игр sendDice, опросов, потоковых ответов ИИ, FSM, PostgreSQL, вебхуков, резервного копирования, восстановления и безопасного деплоя. Помогай выбирать между Bot API, TDLib, Telethon и OpenTele."
+description: "Создавай, дорабатывай и проверяй Telegram-ботов на Python и aiogram 3. Применяй для меню, оформления, цветных кнопок, Premium Emoji, получения ID, фото и GIF внутри Rich Messages, HTML-виджетов, Mini Apps, экранов загрузки и анимаций, Telegram Business, админ-панелей, безопасности, TGS и WebM, рефералов, платежей Stars, каталога и распознавания подарков и NFT, игр sendDice, опросов, потоковых ответов ИИ, FSM, PostgreSQL, вебхуков, резервного копирования, восстановления и безопасного деплоя. Помогай выбирать между Bot API, TDLib, Telethon и OpenTele."
 ---
 
 # Harledy Telegram Bot vibecoding
@@ -28,6 +28,8 @@ description: "Создавай, дорабатывай и проверяй Teleg
 | Проверка initData, вебхуки, защита баланса и прав | [Безопасность](references/security.md) |
 | Админ-панели, очередь заявок, роли, аудит | [Админ-панели](references/admin.md) |
 | Telegram Business, входящие сообщения и права владельца | [Telegram Business](references/business.md) |
+| Фото с подписью, GIF и картинки между абзацами | [Медиа внутри Rich Messages](references/rich-media.md) |
+| Команда /ids, Unicode, анимированные и Premium Emoji | [Эмодзи и ID](references/emoji.md) |
 | Фото, GIF, TGS, WebM, стикеры и эмодзи | [Медиа](references/media.md) |
 | Настройки бота, новые поля, темы, кнопки без действия, генерация с остановкой, опросы | [Новые возможности и проверка версий](references/updates.md) |
 | Пересылка ссылки, inline-поиск, гостевой запрос, приватный канал, уведомления по запросу | [Вход и рассылки](references/growth.md) |
@@ -57,6 +59,8 @@ description: "Создавай, дорабатывай и проверяй Teleg
 Скопируй `assets/starter/` в рабочий проект для нового учебного бота. [Код](assets/starter/bot.py) показывает один вопрос, цветные кнопки, персональную ссылку, два уровня баллов, Rich Message и обновляемый прогресс. [Зависимости](assets/starter/requirements.txt) фиксируют проверенную комбинацию. Используй [офлайн-тест](assets/starter/test_bot.py) и команды из главы о выпуске. В [дополнительных обработчиках](assets/starter/features.py) есть /help, /quiz, /demo, /gifts и кнопки отправки приглашения. Переноси вместе с bot.py и [тестами новых функций](assets/starter/test_features.py). Подключены также /games, /catalog, /bears, /newgifts, /previewgift, /nft и /mygifts. Копируй всю папку стартера. Регистрируй games перед общим обработчиком callback. Запусти [тесты игр и подарков](assets/starter/test_play_gifts.py). Баллы демонстрационные, расхода Stars нет. Не запускай этот пример с токеном действующего бота для проверки.
 
 ## Дополнительные примеры
+
+Для фото или GIF внутри текста открой [медиаблоки](references/rich-media.md). Сохрани порядок абзацев и изображений в одном Rich Message. Для ID и анимированных значков используй [руководство](references/emoji.md) и [коллектор /ids](assets/examples/rich_media.py). Обычный Unicode не имеет custom_emoji_id. Проверяй фактический тип ресурса.
 
 Для Mini App разделяй нативный экран BotFather и анимацию сайта. Начни с [демо](assets/miniapp/index.html). Для админки используй [очередь](assets/examples/admin.py), для входа и Business — [проверки](assets/examples/guards.py). Примеры подключай отдельно по задаче. Из корня навыка запусти `python -m unittest discover -s assets/examples -v` после установки зависимостей стартера. Для медиа доступна [проверка формата](scripts/check_media.py).
 

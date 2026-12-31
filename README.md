@@ -66,7 +66,8 @@ npx skills add https://github.com/griselovsacha-pixel/Harledy-TeleVibeCoding --s
 | Распознавание подарков, события, цены Stars и TON | [Recognition](skills/harledy-telegram-bot-vibecoding/references/recognition.md) |
 | Кубик, дартс, баскетбол, футбол, боулинг, слоты | [Games](skills/harledy-telegram-bot-vibecoding/references/games.md) |
 | TDLib, Telethon, OpenTele, безопасность форматов сессий | [Clients](skills/harledy-telegram-bot-vibecoding/references/clients.md) |
-| Deep links, inline-поиск, согласованные уведомления | [Growth](skills/harledy-telegram-bot-vibecoding/references/growth.md) |
+| Инлайн-режим, поиск через @username, выбор чата и переход в личку | [Inline mode](skills/harledy-telegram-bot-vibecoding/references/inline-mode.md) |
+| Deep links, гостевой режим, согласованные уведомления | [Growth](skills/harledy-telegram-bot-vibecoding/references/growth.md) |
 | Сверка новых функций и версий Telegram | [Updates](skills/harledy-telegram-bot-vibecoding/references/updates.md) |
 | Тестирование, развёртывание и передача проекта | [Release](skills/harledy-telegram-bot-vibecoding/references/release.md) |
 
@@ -79,7 +80,7 @@ skills/
   harledy-telegram-bot-vibecoding/
     SKILL.md         # Основная инструкция и карта задач
     agents/          # Настройки отображения и вызова
-    references/      # 24 тематических руководства
+    references/      # 25 тематических руководств
     assets/starter/  # Python, SQL, HTML, зависимости и тесты
     scripts/         # Проверка API, версий и HTML
 ```

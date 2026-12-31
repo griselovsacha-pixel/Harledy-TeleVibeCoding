@@ -1,6 +1,6 @@
 ---
 name: harledy-telegram-bot-vibecoding
-description: "Создавай, дорабатывай и проверяй Telegram-ботов на Python и aiogram 3. Применяй для текстов бота и Mini Apps, меню, оформления, цветных кнопок, поиска Premium Emoji по стилю и цвету, получения ID, фото и GIF внутри Rich Messages, HTML-виджетов, Mini Apps, экранов загрузки и анимаций, Telegram Business, админ-панелей, безопасности, TGS и WebM, рефералов, платежей Stars, каталога и распознавания подарков и NFT, игр sendDice, опросов, потоковых ответов ИИ, FSM, PostgreSQL, вебхуков, резервного копирования, восстановления и безопасного деплоя. Помогай выбирать между Bot API, TDLib, Telethon и OpenTele."
+description: "Создавай, дорабатывай и проверяй Telegram-ботов на Python и aiogram 3. Применяй для инлайн-режима (inline query), текстов бота и Mini Apps, меню, оформления, цветных кнопок, поиска Premium Emoji по стилю и цвету, получения ID, фото и GIF внутри Rich Messages, HTML-виджетов, Mini Apps, экранов загрузки и анимаций, Telegram Business, админ-панелей, безопасности, TGS и WebM, рефералов, платежей Stars, каталога и распознавания подарков и NFT, игр sendDice, опросов, потоковых ответов ИИ, FSM, PostgreSQL, вебхуков, резервного копирования, восстановления и безопасного деплоя. Помогай выбирать между Bot API, TDLib, Telethon и OpenTele."
 ---
 
 # Harledy Telegram Bot vibecoding
@@ -33,7 +33,8 @@ description: "Создавай, дорабатывай и проверяй Teleg
 | Команда /ids, Unicode, анимированные и Premium Emoji | [Эмодзи и ID](references/emoji.md) |
 | Фото, GIF, TGS, WebM, стикеры и эмодзи | [Медиа](references/media.md) |
 | Настройки бота, новые поля, темы, кнопки без действия, генерация с остановкой, опросы | [Новые возможности и проверка версий](references/updates.md) |
-| Пересылка ссылки, inline-поиск, гостевой запрос, приватный канал, уведомления по запросу | [Вход и рассылки](references/growth.md) |
+| Вызов через @username в чате, inline-поиск, публикация результата и переход в личку | [Инлайн-режим](references/inline-mode.md) |
+| Пересылка ссылки, гостевой запрос, приватный канал, уведомления по запросу | [Вход и рассылки](references/growth.md) |
 | Игры Telegram, дартс, футбол, баскетбол, кубик, боулинг, слоты и результаты | [Разбор Dice](references/games.md), [роутер игр](assets/starter/games.py) |
 | Приём, распознавание обычного подарка и NFT, новые мишки, каталог, цены в Stars и TON | [Идентификация и проверка](references/recognition.md), [роутер подарков](assets/starter/presents.py) |
 | Telegram Gifts, остатки, выдача приза, возврат, сверка операций | [Каталог и выдача](references/gifts.md) |

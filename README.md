@@ -10,6 +10,8 @@
 ![Python](https://img.shields.io/badge/Python-3.12-3776ab)
 ![aiogram](https://img.shields.io/badge/aiogram-3.x-229ed9)
 
+[![skills.sh](https://skills.sh/b/griselovsacha-pixel/Harledy-TeleVibeCoding)](https://skills.sh/griselovsacha-pixel/Harledy-TeleVibeCoding)
+
 ## Подключение по ссылке
 
 Передайте нейросети ссылку на этот репозиторий и следующий запрос.
@@ -34,6 +36,10 @@ npx skills add https://github.com/griselovsacha-pixel/Harledy-TeleVibeCoding --s
 Выберите нужный агент и область установки в диалоге CLI. Затем попросите агента использовать `harledy-telegram-bot-vibecoding`. В Codex можно обратиться к нему как `$harledy-telegram-bot-vibecoding`. Если ваш агент поддерживает ручное подключение, поместите всю папку `skills/harledy-telegram-bot-vibecoding` в каталог навыков, предусмотренный его документацией.
 
 Ссылка сама по себе не устанавливает файлы, не предоставляет доступ к GitHub, токен Telegram или разрешения на сервисах. Для чата без установки достаточно дать агенту доступ к тексту навыка и необходимых глав.
+
+### ChatGPT и Codex
+
+Репозиторий также содержит [манифест плагина](plugin.json) для упаковки навыка в формате Agent Plugins. Публикация в каталоге ChatGPT требует отдельной проверки OpenAI. До одобрения доступна установка навыка с GitHub.
 
 ## Возможности
 

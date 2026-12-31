@@ -1,0 +1,54 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "harledy-televibecoding",
+  "version": "1.0.0",
+  "description": "Practical Telegram bot development workflows for Python and aiogram.",
+  "author": {
+    "name": "Harledy",
+    "url": "https://github.com/griselovsacha-pixel/Harledy-TeleVibeCoding"
+  },
+  "homepage": "https://github.com/griselovsacha-pixel/Harledy-TeleVibeCoding",
+  "repository": "https://github.com/griselovsacha-pixel/Harledy-TeleVibeCoding",
+  "keywords": [
+    "telegram",
+    "aiogram",
+    "python",
+    "bots",
+    "bot-api",
+    "developer-tools",
+    "mini-apps",
+    "telegram-stars",
+    "testing",
+    "agent-skills"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Harledy TeleVibeCoding",
+        "shortDescription": "Build Telegram bots",
+        "longDescription": "Build, improve and test Telegram bots with guided workflows for Python and aiogram. Includes version checks, native buttons, custom emoji, rich messages, widgets, Mini Apps, referral logic, gifts, Stars, Telegram dice results and deployment. The plugin supplies instructions, examples and offline tests. It does not connect to Telegram accounts, operate a hosted bot, collect credentials or perform live transactions. Live integration requires the developer's separately configured environment and permissions. Reference chapters are mainly in Russian; the agent responds in the user's language.",
+        "developerName": "Harledy",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Telegram bot development",
+          "Python and aiogram examples",
+          "Interface design and testing",
+          "API version checks"
+        ],
+        "websiteURL": "https://github.com/griselovsacha-pixel/Harledy-TeleVibeCoding",
+        "supportURL": "https://github.com/griselovsacha-pixel/Harledy-TeleVibeCoding/issues",
+        "defaultPrompt": [
+          "Create an aiogram Telegram bot with a clean menu and tests.",
+          "Review my Telegram bot for bugs and API compatibility.",
+          "Design gift recognition and referral flows for my bot."
+        ],
+        "brandColor": "#2563EB",
+        "logo": "./skills/harledy-telegram-bot-vibecoding/assets/harledy.png",
+        "composerIcon": "./skills/harledy-telegram-bot-vibecoding/assets/harledy.png"
+      },
+      "publication": {
+        "release_notes": "Initial release of the Telegram bot development skill, 12 reference chapters, a starter project and offline tests."
+      }
+    }
+  }
+}

@@ -51,7 +51,10 @@ npx skills add https://github.com/griselovsacha-pixel/Harledy-TeleVibeCoding --s
 | Telegram Business, входящие сообщения и права владельца | [Telegram Business](skills/harledy-telegram-bot-vibecoding/references/business.md) |
 | Фото, GIF, TGS, WebM, стикеры и эмодзи | [Медиа](skills/harledy-telegram-bot-vibecoding/references/media.md) |
 | Цветные кнопки, Premium Emoji, стикеры, алерты | [Buttons](skills/harledy-telegram-bot-vibecoding/references/buttons.md) |
-| Rich Messages, интерактивные HTML-виджеты, Mini Apps | [Widgets](skills/harledy-telegram-bot-vibecoding/references/widgets.md) |
+| Таблицы, условия и кнопки внутри сообщения | [Rich Messages](skills/harledy-telegram-bot-vibecoding/references/rich-messages.md) |
+| JavaScript в сообщении и ограничения сервера | [HTML Widgets](skills/harledy-telegram-bot-vibecoding/references/widgets.md) |
+| Снимки SQLite, PostgreSQL и восстановление истории | [Data Protection](skills/harledy-telegram-bot-vibecoding/references/data-protection.md) |
+| Проверка томов, миграций и отката | [Deployment Safety](skills/harledy-telegram-bot-vibecoding/references/deployment-safety.md) |
 | Композиция, цвет, навигация, мотивация и удержание | [Design](skills/harledy-telegram-bot-vibecoding/references/design.md) |
 | Архитектура aiogram, FSM, БД, вебхуки, платежи Stars | [Development](skills/harledy-telegram-bot-vibecoding/references/development.md) |
 | Регистрация, уровни рефералов, баланс, идемпотентность | [Referrals](skills/harledy-telegram-bot-vibecoding/references/referrals.md) |
@@ -72,7 +75,7 @@ skills/
   harledy-telegram-bot-vibecoding/
     SKILL.md         # Основная инструкция и карта задач
     agents/          # Настройки отображения и вызова
-    references/      # 17 тематических руководств
+    references/      # 20 тематических руководств
     assets/starter/  # Python, SQL, HTML, зависимости и тесты
     scripts/         # Проверка API, версий и HTML
 ```
@@ -95,6 +98,7 @@ source .venv/bin/activate
 python -m pip install -r assets/starter/requirements.txt
 python -m unittest discover -s assets/starter -q
 python -m unittest discover -s assets/examples -v
+python -m unittest discover -s scripts -q
 python scripts/check_versions.py
 python scripts/inspect_api.py InlineKeyboardButton
 ```

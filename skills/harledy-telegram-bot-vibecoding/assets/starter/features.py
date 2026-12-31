@@ -34,7 +34,7 @@ def result_menu():
 
 @extras.message(Command("help"))
 async def help_menu(m: Message):
-    await m.answer("/start — пройти урок\n/stats — проверить баллы\n/rich — кнопка в тексте\n"
+    await m.answer("/start — пройти урок\n/stats — проверить баллы\n/rich — кнопка в тексте\n/widget — проба HTML-виджета\n"
                    "/quiz — потренироваться без баллов\n/gifts — обзор подарков\n"
                    "/demo — генерация с остановкой\n/games — шесть игр Telegram\n"
                    "/catalog — подарки по страницам\n/previewgift ID — стикер подарка\n"

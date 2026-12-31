@@ -79,6 +79,38 @@ async def stats(message: Message, pool):
     await message.answer(summary(row) if row else "Начни с /start")
 
 
+def progress_card(row, icon):
+    body = (f'<h2>{icon}Прогресс</h2>'
+            '<table bordered striped>'
+            f'<tr><td>Баллы</td><td>{int(row["points"])}</td></tr>'
+            f'<tr><td>Прошли урок</td><td>{int(row["qualified"])} из {int(row["joined"])}</td></tr>'
+            '</table>'
+            '<details><summary>Второй уровень</summary>'
+            f'<p>Участников · {int(row["indirect"])}</p></details>'
+            '<tg-button-row align="center">'
+            '<tg-button type="callback_data" data="refresh_stats" style="primary">'
+            'Обновить</tg-button></tg-button-row>')
+    return InputRichMessage(html=body)
+
+
+@router.message(Command("widget"))
+async def widget_demo(message: Message, bot: Bot, pool, icon):
+    uid = message.chat.id
+    row = await pool.fetchrow(PROFILE, uid)
+    if not row:
+        return await message.answer("Сначала отправь /start")
+    try:
+        await bot.send_widget(chat_id=uid, html=DOC, allow_queries=True,
+                              chat_data=snapshot(row), parse_mode="HTML",
+                              show_caption_above_media=True, caption=icon+"<b>Прогресс</b> · /stats")
+    except TelegramBadRequest as exc:
+        if "INPUT_MEDIA_WIDGET_NOT_ALLOWED" not in exc.message:
+            raise
+        logging.warning("sendWidget refused: INPUT_MEDIA_WIDGET_NOT_ALLOWED")
+        await message.answer("Telegram отклонил виджет. Ниже показана карточка Rich Message.")
+        await bot.send_rich_message(chat_id=uid, rich_message=progress_card(row, icon))
+
+
 @router.message(Command("rich"))
 async def rich(message: Message, bot: Bot, icon):
     html = ('<p>Проверить знания за один вопрос. '
@@ -86,7 +118,7 @@ async def rich(message: Message, bot: Bot, icon):
     await bot.send_rich_message(chat_id=message.chat.id, rich_message=InputRichMessage(html=html))
 
 
-@router.callback_query(F.data.in_({"lesson","invite","stats","url","callback","stop","reset"}))
+@router.callback_query(F.data.in_({"lesson","invite","stats","refresh_stats","url","callback","stop","reset"}))
 async def action(query: CallbackQuery, bot: Bot, pool, icon):
     msg = query.message
     uid = query.from_user.id
@@ -107,9 +139,14 @@ async def action(query: CallbackQuery, bot: Bot, pool, icon):
                          "За ученика друга получишь 1 балл. Баллы учебные.\n" + link,
                          reply_markup=sharing(link))
     elif query.data == "stats":
-        await bot.send_widget(chat_id=uid, html=DOC, allow_queries=True,
-                              chat_data=snapshot(row), parse_mode="HTML",
-                              show_caption_above_media=True, caption=icon+"<b>Прогресс</b> · Текстовая версия /stats")
+        await bot.send_rich_message(chat_id=uid, rich_message=progress_card(row, icon))
+    elif query.data == "refresh_stats":
+        try:
+            await bot.edit_message_text(chat_id=uid, message_id=msg.message_id,
+                                        rich_message=progress_card(row, icon))
+        except TelegramBadRequest as exc:
+            if "message is not modified" not in exc.message.lower():
+                raise
     elif query.data == "lesson":
         await msg.answer("Какая кнопка передаёт данные боту без открытия ссылки?",
                          reply_markup=Keyboard(inline_keyboard=[

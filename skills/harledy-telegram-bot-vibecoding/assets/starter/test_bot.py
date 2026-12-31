@@ -3,6 +3,7 @@ import json
 import unittest
 from unittest.mock import AsyncMock
 from aiogram import Bot, Dispatcher
+from aiogram.exceptions import TelegramBadRequest
 from aiogram.types import Update, Sticker
 from bot import router, resolve_icon, referral, snapshot, DOC
 from zlib import compress
@@ -20,6 +21,8 @@ class Offline(unittest.IsolatedAsyncioTestCase):
         class LocalBot(Bot):
             async def __call__(self, method, request_timeout=None):
                 calls.append(method)
+                if method.__api_method__ == "sendWidget" and self.failure:
+                    raise TelegramBadRequest(method=method, message=self.failure)
                 return True
         dp = Dispatcher()
         dp.include_router(router)
@@ -49,7 +52,17 @@ class Offline(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(calls[0].show_alert)
             self.assertEqual(await press("callback"),["answerCallbackQuery","sendMessage"])
             self.assertEqual(pool.fetchval.await_args.args[-1],21)
-            self.assertEqual(await press("stats"),["answerCallbackQuery","sendWidget"])
+            self.assertEqual(await press("stats"),["answerCallbackQuery","sendRichMessage"])
+            self.assertIn("refresh_stats", calls[-1].rich_message.html)
+            self.assertEqual(await press("refresh_stats"),["answerCallbackQuery","editMessageText"])
+            self.assertEqual(calls[-1].message_id,4)
+            bot.failure="INPUT_MEDIA_WIDGET_NOT_ALLOWED"
+            self.assertEqual(await command("/widget"),["sendWidget","sendMessage","sendRichMessage"])
+            bot.failure="INPUT_MEDIA_WIDGET_HTML_INVALID"
+            with self.assertRaises(TelegramBadRequest):
+                await command("/widget")
+            bot.failure=None
+            self.assertEqual(await command("/widget"),["sendWidget"])
             self.assertTrue(calls[-1].allow_queries)
             self.assertEqual(json.loads(calls[-1].chat_data)["p"],6)
             self.assertEqual(await press("obsolete"),["answerCallbackQuery"])

@@ -1,0 +1,8 @@
+interface:
+  display_name: Harledy TeleVibeCoding
+  short_description: Telegram bots with aiogram, interactive UI, gifts and games
+  default_prompt: "Use $harledy-telegram-bot-vibecoding to build and test my Telegram bot."
+  icon_small: assets/harledy.png
+  icon_large: assets/harledy.png
+policy:
+  allow_implicit_invocation: true

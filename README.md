@@ -58,6 +58,7 @@ npx skills add https://github.com/griselovsacha-pixel/Harledy-TeleVibeCoding --s
 | JavaScript в сообщении и ограничения сервера | [HTML Widgets](skills/harledy-telegram-bot-vibecoding/references/widgets.md) |
 | Снимки SQLite, PostgreSQL и восстановление истории | [Data Protection](skills/harledy-telegram-bot-vibecoding/references/data-protection.md) |
 | Проверка томов, миграций и отката | [Deployment Safety](skills/harledy-telegram-bot-vibecoding/references/deployment-safety.md) |
+| Тексты бота и Mini Apps, разбор штампов, кнопки и ошибки | [Тексты интерфейса](skills/harledy-telegram-bot-vibecoding/references/copywriting.md) |
 | Композиция, цвет, навигация, мотивация и удержание | [Design](skills/harledy-telegram-bot-vibecoding/references/design.md) |
 | Архитектура aiogram, FSM, БД, вебхуки, платежи Stars | [Development](skills/harledy-telegram-bot-vibecoding/references/development.md) |
 | Регистрация, уровни рефералов, баланс, идемпотентность | [Referrals](skills/harledy-telegram-bot-vibecoding/references/referrals.md) |
@@ -78,7 +79,7 @@ skills/
   harledy-telegram-bot-vibecoding/
     SKILL.md         # Основная инструкция и карта задач
     agents/          # Настройки отображения и вызова
-    references/      # 23 тематических руководств
+    references/      # 24 тематических руководства
     assets/starter/  # Python, SQL, HTML, зависимости и тесты
     scripts/         # Проверка API, версий и HTML
 ```
